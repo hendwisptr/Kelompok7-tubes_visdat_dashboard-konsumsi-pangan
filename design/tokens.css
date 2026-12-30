@@ -1,0 +1,189 @@
+/*
+ * Design Tokens - CAK4XBB3 Visualisasi Data (Anggota 3: Adit)
+ * Synced 1:1 with Figma Variables (Light & Dark Mode)
+ * Figma File: CAK4XBB3 - Dashboard Visualisasi Data (Anggota 2 Chart.js Blueprint)
+ */
+
+:root {
+  /* Surface & Ink (Light Mode - WCAG AA Verified) */
+  --bg-canvas: #f4f5f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaece6;
+  --ink-primary: #161b22;
+  --ink-secondary: #4b5563;
+  --ink-on-primary: #ffffff;
+  --ink-on-accent: #ffffff;
+  --border-hairline: #d4d8ce;
+  --border-control: #5e6773;
+
+  /* Core & Deliberate Accent */
+  --core-primary: #1b4d7a;
+  --core-secondary: #2d6a5e;
+  --accent: #b94415;
+  --alert-bg: #fbf0eb;
+  --info-bg: #ebf3f7;
+
+  /* Colorblind-Safe Categorical Chart Palette (Light) */
+  --chart-1: #1b4d7a;
+  --chart-2: #b94415;
+  --chart-3: #2d6a5e;
+  --chart-4: #7a4e8b;
+  --chart-5: #8c6b1f;
+  --chart-6: #4e5d6c;
+
+  /* Typography */
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display-size: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+  --text-display-line: 1.2;
+  --text-display-tracking: -0.0125em;
+
+  --text-section-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+  --text-section-line: 1.3;
+  --text-section-tracking: -0.01em;
+
+  --text-card-size: 0.9375rem;
+  --text-card-line: 1.35;
+
+  --text-metric-size: clamp(1.5rem, 1.35rem + 0.5vw, 1.75rem);
+  --text-metric-line: 1.15;
+  --text-metric-tracking: -0.01em;
+
+  --text-body-size: 0.9375rem;
+  --text-body-line: 1.55;
+
+  --text-small-size: 0.8125rem;
+  --text-small-line: 1.45;
+
+  --text-control-size: 0.875rem;
+  --text-control-line: 1.25;
+
+  --text-mono-size: 0.75rem;
+  --text-mono-line: 1.33;
+  --text-mono-tracking: 0.016em;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md-tight: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Shell & Breakpoint Reference Dimensions */
+  --sidebar-expanded: 240px;
+  --sidebar-collapsed: 68px;
+  --drawer-width: 280px;
+  --navbar-height: 64px;
+  --touch-target-min: 44px;
+
+  /* Radii & Elevation */
+  --radius-bar: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --shadow-tooltip: 0 8px 24px rgba(22, 27, 34, 0.14);
+
+  /* Motion Durations */
+  --dur-fast: 140ms;
+  --dur-layout: 200ms;
+  --dur-enter: 320ms;
+}
+
+[data-theme="dark"] {
+  /* Surface & Ink (Dark Mode - WCAG AA Verified) */
+  --bg-canvas: #111519;
+  --bg-surface: #191f26;
+  --bg-subtle: #232b34;
+  --ink-primary: #eff3f7;
+  --ink-secondary: #a6b1bd;
+  --ink-on-primary: #111519;
+  --ink-on-accent: #111519;
+  --border-hairline: #2e3843;
+  --border-control: #7d8b99;
+
+  /* Core & Deliberate Accent */
+  --core-primary: #63a4e0;
+  --core-secondary: #56b8a3;
+  --accent: #f08a54;
+  --alert-bg: #2a1a14;
+  --info-bg: #152533;
+
+  /* Colorblind-Safe Categorical Chart Palette (Dark) */
+  --chart-1: #63a4e0;
+  --chart-2: #f08a54;
+  --chart-3: #56b8a3;
+  --chart-4: #c195d4;
+  --chart-5: #e0b85c;
+  --chart-6: #9aa8b7;
+}
+
+/* Base Interaction & Accessibility Affordances */
+a[href],
+button,
+summary,
+select,
+label[for],
+[role="button"],
+[role="tab"] {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Functional Entrance Animation */
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stat-card,
+  .info-panel,
+  .chart-panel {
+    animation: panelReveal var(--dur-enter) ease-out both;
+  }
+
+  .btn,
+  .sidebar-link,
+  .legend-chip {
+    transition:
+      background-color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease;
+  }
+
+  .app-shell {
+    transition: grid-template-columns var(--dur-layout) ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
