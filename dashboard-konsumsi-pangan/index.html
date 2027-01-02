@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard interaktif analisis pola pengeluaran pangan per kapita seminggu menurut 14 komoditas makanan dan golongan pengeluaran di Provinsi Jawa Tengah (2018–2026) berdasarkan data resmi BPS.">
+  <title>Dashboard Pengeluaran Pangan Jawa Tengah (2018–2026)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi dashboard">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">JT</span>
+          <span class="brand-text">
+            <strong>Konsumsi Pangan</strong>
+            <small>CAK4XBB3 · BPS Jateng</small>
+          </span>
+        </div>
+        <button class="collapse-button" id="collapseButton" type="button" aria-label="Ciutkan sidebar" title="Ciutkan atau lebarkan sidebar">
+          <span class="collapse-icon" aria-hidden="true">‹</span>
+        </button>
+      </div>
+
+      <nav class="side-nav">
+        <p class="nav-group-label">Visualisasi</p>
+        <a class="is-active" href="#ringkasan" title="Ringkasan &amp; KPI">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="nav-label">Ringkasan &amp; KPI</span>
+        </a>
+        <a href="#chart-line" title="Tren Pengeluaran (Line)">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19h16"></path>
+            <path d="M4 15l5-5 4 3 7-7"></path>
+          </svg>
+          <span class="nav-label">Tren (Line)</span>
+        </a>
+        <a href="#chart-bar" title="Ranking 14 Komoditas (Bar)">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 20v-7"></path>
+            <path d="M12 20V5"></path>
+            <path d="M18 20v-10"></path>
+          </svg>
+          <span class="nav-label">Ranking (Bar)</span>
+        </a>
+        <a href="#chart-doughnut" title="Proporsi Komoditas (Doughnut)">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12A9 9 0 1 1 12 3v9z"></path>
+            <path d="M15 3.5A9 9 0 0 1 20.5 9H15z"></path>
+          </svg>
+          <span class="nav-label">Proporsi</span>
+        </a>
+        <a href="#chart-scatter" title="Kota vs Desa (Scatter)">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4v16h16"></path>
+            <circle cx="8.5" cy="14.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="12.5" cy="10.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="16.5" cy="13" r="1.2" fill="currentColor"></circle>
+            <circle cx="17.5" cy="7.5" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span class="nav-label">Scatter Plot</span>
+        </a>
+        <a href="#chart-stacked" title="Komposisi Komoditas (Stacked)">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="4" width="5" height="16" rx="1"></rect>
+            <path d="M5 11h5"></path>
+            <rect x="14" y="8" width="5" height="12" rx="1"></rect>
+            <path d="M14 14h5"></path>
+          </svg>
+          <span class="nav-label">Komposisi (Stacked)</span>
+        </a>
+        <a href="#chart-mixed" title="Total &amp; Laju Perubahan (Mixed)">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 20v-5"></path>
+            <path d="M12 20v-8"></path>
+            <path d="M18 20v-6"></path>
+            <path d="M4 11l6-4 5 2 5-5"></path>
+          </svg>
+          <span class="nav-label">Volume &amp; Mixed</span>
+        </a>
+        <a href="#tabel-verifikasi" title="Tabel Verifikasi 14 Komoditas">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect>
+            <path d="M3.5 9.5h17"></path>
+            <path d="M10 9.5v10"></path>
+          </svg>
+          <span class="nav-label">Tabel Verifikasi</span>
+        </a>
+
+        <p class="nav-group-label">Informasi</p>
+        <a href="#panel-sumber" title="Panel Info &amp; Sumber">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 11.5v4.5"></path>
+            <circle cx="12" cy="8.2" r="0.8" fill="currentColor"></circle>
+          </svg>
+          <span class="nav-label">Panel Info &amp; Sumber</span>
+        </a>
+      </nav>
+    </aside>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <div class="workspace-main" id="ringkasan">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+            <span class="source-brand">BADAN PUSAT STATISTIK (BPS) PROVINSI JAWA TENGAH</span>
+          </div>
+          <div class="topbar-actions">
+            <button id="downloadCsvButton" type="button">Unduh CSV</button>
+            <button id="themeButton" type="button" aria-pressed="false">Mode Gelap</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-header" aria-label="Judul dan filter dashboard">
+          <div class="page-title">
+            <h1>Pola Pengeluaran Pangan Jawa Tengah</h1>
+            <p class="page-subtitle">Cakupan 2018 hingga 2026 | Satuan: Rupiah / Kapita / Minggu | Rincian 14 komoditas pangan menurut wilayah &amp; golongan pengeluaran (BPS).</p>
+          </div>
+
+          <div class="filter-bar" aria-label="Filter dashboard">
+            <label>
+              Filter Wilayah
+              <select id="wilayahFilter">
+                <option value="all">Kota &amp; Desa</option>
+                <option value="Perkotaan">Perkotaan</option>
+                <option value="Perdesaan">Perdesaan</option>
+              </select>
+            </label>
+            <label>
+              Golongan Pengeluaran
+              <select id="golonganFilter">
+                <option value="Rata-Rata per Kapita">Rata-rata BPS</option>
+                <optgroup label="Kelas Pengeluaran (Rp/bln)">
+                  <option value="< 150 000">&lt; Rp 150.000</option>
+                  <option value="150 000- 199 999">Rp 150.000 – 199.999</option>
+                  <option value="200 000- 299 999">Rp 200.000 – 299.999</option>
+                  <option value="300 000- 499 999">Rp 300.000 – 499.999</option>
+                  <option value="500 000- 749 999">Rp 500.000 – 749.999</option>
+                  <option value="750 000- 999 999">Rp 750.000 – 999.999</option>
+                  <option value="1 000 000- 1 499 999">Rp 1.000.000 – 1.499.999</option>
+                  <option value="> 1 500 000">&gt; Rp 1.500.000</option>
+                </optgroup>
+              </select>
+            </label>
+            <label>
+              Filter Tahun
+              <select id="periodFilter">
+                <optgroup label="Rentang Tahun">
+                  <option value="all">2018 s/d 2026</option>
+                  <option value="pre">2018–2021 (Pra/Pandemi)</option>
+                  <option value="post">2022–2026 (Pasca Pandemi)</option>
+                </optgroup>
+                <optgroup label="Per Tahun (Profil Golongan)">
+                  <option value="2018">Tahun 2018</option>
+                  <option value="2019">Tahun 2019</option>
+                  <option value="2020">Tahun 2020</option>
+                  <option value="2021">Tahun 2021</option>
+                  <option value="2022">Tahun 2022</option>
+                  <option value="2023">Tahun 2023</option>
+                  <option value="2024">Tahun 2024</option>
+                  <option value="2025">Tahun 2025</option>
+                  <option value="2026">Tahun 2026</option>
+                </optgroup>
+              </select>
+            </label>
+            <button id="resetFilterButton" type="button">Reset Filter</button>
+          </div>
+        </section>
+
+        <section class="stat-grid" aria-label="Kartu statistik">
+          <article class="stat-card stat-primary">
+            <div class="stat-head">
+              <p>Rata-rata Total Pangan</p>
+              <span class="stat-pill">Per Minggu</span>
+            </div>
+            <strong id="statTotal">Rp 0</strong>
+            <small id="statTotalNote">Per kapita seminggu · 2018–2026</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head">
+              <p>Komoditas Pengeluaran Tertinggi</p>
+            </div>
+            <strong id="statAverage">Rp 0</strong>
+            <small id="statAverageNote">Memuat komoditas utama</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head">
+              <p>Perbandingan Wilayah</p>
+            </div>
+            <strong class="stat-region" id="statTopCategory">-</strong>
+            <small id="statTopValue">Memuat perbandingan Kota vs Desa</small>
+          </article>
+        </section>
+
+        <section class="info-panel" id="panel-sumber" aria-labelledby="infoTitle">
+          <div class="info-header">
+            <h2 id="infoTitle">Metadata &amp; Sumber Data</h2>
+          </div>
+          <dl class="meta-strip">
+            <div>
+              <dt>Nama Dataset</dt>
+              <dd>Pengeluaran Pangan Per Kapita Seminggu Jawa Tengah (2018–2026)</dd>
+            </div>
+            <div>
+              <dt>URL Sumber Resmi</dt>
+              <dd>
+                <a class="source-link" href="https://www.bps.go.id/id/statistics-table/1/MjE2NyMx/rata-rata-konsumsi-dan-pengeluaran-perkapita-seminggu-menurut-komoditi-makanan-dan-golongan-pengeluaran-per-kapita-seminggu-di-provinsi-jawa-tengah--2018-2026.html" target="_blank" rel="noopener noreferrer">
+                  Tabel Statistik BPS Jawa Tengah ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Cakupan &amp; Baris</dt>
+              <dd>1.910 baris (14 komoditas) + 140 baris (total makanan)</dd>
+            </div>
+            <div>
+              <dt>Variabel &amp; Satuan</dt>
+              <dd>Tahun, Wilayah, Golongan Pengeluaran, Komoditas, Rupiah/minggu</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="chart-grid" aria-label="Visualisasi data pengeluaran pangan">
+          <article class="chart-card" id="chart-line">
+            <p class="chart-number">Line Chart</p>
+            <h2>Tren Pengeluaran Pangan Perkotaan vs Perdesaan</h2>
+            <p class="chart-note">Perbandingan rata-rata total pengeluaran makanan per kapita seminggu (Rp).</p>
+            <div class="chart-box"><canvas id="lineChart" aria-label="Line chart tren pengeluaran pangan"></canvas></div>
+          </article>
+
+          <article class="chart-card" id="chart-bar">
+            <p class="chart-number">Bar Chart</p>
+            <h2>Ranking Pengeluaran 14 Komoditas Pangan</h2>
+            <p class="chart-note">Urutan rata-rata pengeluaran per kapita seminggu dari komoditas tertinggi ke terendah.</p>
+            <div class="chart-box"><canvas id="barChart" aria-label="Bar chart ranking 14 komoditas pangan"></canvas></div>
+          </article>
+
+          <article class="chart-card" id="chart-doughnut">
+            <p class="chart-number">Doughnut Chart</p>
+            <h2>Proporsi Pengeluaran Komoditas Utama</h2>
+            <p class="chart-note">Maksimal 5 irisan: 4 komoditas terbesar dan gabungan 10 komoditas lainnya.</p>
+            <div class="doughnut-layout">
+              <div class="doughnut-stage">
+                <canvas id="doughnutChart" aria-label="Doughnut chart proporsi pengeluaran komoditas"></canvas>
+                <div class="doughnut-center" aria-hidden="true">
+                  <span>Total</span>
+                  <strong id="doughnutTotalText">Rp 0</strong>
+                </div>
+              </div>
+              <div class="doughnut-side">
+                <ul class="doughnut-legend" id="doughnutLegend" aria-label="Rincian proporsi komoditas utama"></ul>
+                <p class="doughnut-caption">Menampilkan 4 komoditas tertinggi + Lainnya (gabungan 10 kategori) agar sudut tetap mudah dibaca. Klik item untuk toggle.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="chart-card" id="chart-scatter">
+            <p class="chart-number">Scatter Plot</p>
+            <h2>Hubungan Pengeluaran Perdesaan vs Perkotaan</h2>
+            <p class="chart-note">Sebaran nilai pengeluaran tiap komoditas di Perdesaan (X) terhadap Perkotaan (Y).</p>
+            <div class="chart-box"><canvas id="scatterChart" aria-label="Scatter plot pengeluaran perdesaan vs perkotaan"></canvas></div>
+          </article>
+
+          <article class="chart-card" id="chart-stacked">
+            <p class="chart-number">Stacked Bar</p>
+            <h2>Komposisi Pengeluaran Komoditas per Tahun</h2>
+            <p class="chart-note">Susunan kontribusi 4 komoditas terbesar dan komoditas lainnya dari waktu ke waktu.</p>
+            <div class="chart-box"><canvas id="stackedChart" aria-label="Stacked bar komposisi pengeluaran komoditas"></canvas></div>
+          </article>
+
+          <article class="chart-card" id="chart-mixed">
+            <p class="chart-number">Mixed Bar dan Line</p>
+            <h2>Total Pengeluaran dan Laju Pertumbuhan</h2>
+            <p class="chart-note">Perbandingan nilai total pengeluaran pangan (batang) dan laju perubahan tahunan (garis).</p>
+            <div class="chart-box"><canvas id="mixedChart" aria-label="Mixed chart total pengeluaran dan pertumbuhan"></canvas></div>
+          </article>
+        </section>
+
+        <section class="table-panel" id="tabel-verifikasi" aria-labelledby="tableTitle">
+          <div class="table-heading">
+            <div>
+              <p class="eyebrow">Verifikasi</p>
+              <h2 id="tableTitle">Tabel Ringkasan 14 Komoditas Pangan</h2>
+            </div>
+            <p>Klik judul kolom untuk mengurutkan.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><button type="button" data-sort="commodity">Komoditas Pangan</button></th>
+                  <th><button type="button" data-sort="avgSelected">Rata-rata Terfilter (Rp)</button></th>
+                  <th><button type="button" data-sort="urban">Perkotaan (Rp)</button></th>
+                  <th><button type="button" data-sort="rural">Perdesaan (Rp)</button></th>
+                  <th><button type="button" data-sort="maxVal">Nilai Tertinggi (Rp)</button></th>
+                  <th><button type="button" data-sort="share">Proporsi (%)</button></th>
+                </tr>
+              </thead>
+              <tbody id="verificationTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <p>
+            <strong>Sumber data:</strong>
+            <a class="source-link" href="https://www.bps.go.id/id/statistics-table/1/MjE2NyMx/rata-rata-konsumsi-dan-pengeluaran-perkapita-seminggu-menurut-komoditi-makanan-dan-golongan-pengeluaran-per-kapita-seminggu-di-provinsi-jawa-tengah--2018-2026.html" target="_blank" rel="noopener noreferrer">
+              Badan Pusat Statistik (BPS) Provinsi Jawa Tengah
+            </a>
+            — Rata-rata Konsumsi dan Pengeluaran Per Kapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran (2018–2026).
+          </p>
+          <p class="footer-meta">Proyek Akhir CAK4XBB3 Visualisasi Data · Telkom University</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="data/konsumsi_pangan_data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

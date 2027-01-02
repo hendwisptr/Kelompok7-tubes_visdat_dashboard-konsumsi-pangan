@@ -1,30 +1,50 @@
 # Dashboard Pola Pengeluaran Pangan Jawa Tengah (2018–2026)
 
-> Visualisasi data interaktif rata-rata pengeluaran pangan per kapita seminggu di Provinsi Jawa Tengah periode 2018–2026 menurut 14 komoditas, wilayah (Perkotaan & Perdesaan), dan golongan pengeluaran berdasarkan data resmi BPS Provinsi Jawa Tengah.
+> Visualisasi interaktif rata-rata pengeluaran pangan per kapita seminggu menurut 14 komoditas makanan, wilayah tempat tinggal (Perkotaan vs Perdesaan), dan golongan pengeluaran di Provinsi Jawa Tengah periode 2018–2026 berdasarkan data resmi BPS Jawa Tengah.
 
-🌐 **Demo:** https://konsumsi-pangan.vercel.app/
+Demo: https://nama-kelompok.vercel.app *(ganti dengan URL Vercel publik setelah deploy)*
 
 ## Isi Dashboard
-- **Chart 1 (Line Chart):** Tren Pengeluaran Pangan Perkotaan vs Perdesaan (2018–2026)
-- **Chart 2 (Horizontal Bar Chart):** Ranking Pengeluaran 14 Komoditas Pangan
-- **Chart 3 (Doughnut Chart):** Proporsi Pengeluaran Komoditas Utama
-- **Chart 4 (Scatter Plot):** Hubungan Pengeluaran Perdesaan vs Perkotaan
-- **Chart 5 (Stacked Bar Chart):** Komposisi Pengeluaran Komoditas per Tahun
-- **Chart 6 (Mixed Bar & Line Chart):** Total Pengeluaran dan Laju Pertumbuhan
-- **Ringkasan & Verifikasi:** 3 Kartu KPI dan Tabel Verifikasi 14 Komoditas Pangan (6 kolom, *sortable*)
-- **Fitur interaktif:** *Tooltip* nilai Rupiah & persen, 3 *dropdown* filter (Wilayah, Golongan Pengeluaran, Tahun) + *Reset Filter*, *toggle* dataset pada *legend*, *sorting* kolom tabel, *Mode Gelap/Terang*, *sidebar collapsible* / *mobile drawer*, serta Unduh CSV (`data-konsumsi-pangan-jateng.csv`)
-- **Animasi:** Animasi *entrance* Chart.js (`easeOutQuart`) dan *count-up* angka KPI menggunakan `requestAnimationFrame` (mendukung `prefers-reduced-motion`)
+- **Chart 1: Tren Pengeluaran Pangan Perkotaan vs Perdesaan (Line Chart)** — Perbandingan rata-rata total pengeluaran makanan (`Rp/kapita/minggu`) antara wilayah Perkotaan dan Perdesaan (tampil **per tahun 2018–2026** untuk rentang multi-tahun, dan otomatis beralih ke **profil lintas kelas golongan pengeluaran** saat dipilih 1 tahun spesifik).
+- **Chart 2: Ranking Pengeluaran 14 Komoditas Pangan (Horizontal Bar Chart)** — Urutan rata-rata pengeluaran per kapita seminggu seluruh 14 kategori komoditas dari tertinggi hingga terendah.
+- **Chart 3: Proporsi Pengeluaran Komoditas Utama (Doughnut Chart)** — Maksimal 5 irisan (4 komoditas terbesar + gabungan `Lainnya (10 komoditas)`), dilengkapi ringkasan total Rupiah di tengah lubang cincin dan daftar legenda persentase interaktif di sisi kanan.
+- **Chart 4: Hubungan Pengeluaran Perdesaan vs Perkotaan (Scatter Plot)** — Sebaran pengeluaran tiap komoditas di Perdesaan (sumbu X) terhadap Perkotaan (sumbu Y) yang dikelompokkan dalam 4 rumpun pangan.
+- **Chart 5: Komposisi Pengeluaran Komoditas (Stacked Bar Chart)** — Susunan kontribusi 4 komoditas terbesar dan gabungan komoditas lainnya per tahun (otomatis beralih ke komposisi per **golongan pengeluaran** saat dipilih 1 tahun spesifik).
+- **Chart 6: Total Pengeluaran dan Laju Pertumbuhan / Porsi Makanan Jadi (Mixed Bar & Line Chart)** — Perbandingan total pengeluaran pangan (batang, sumbu kiri) dengan laju pertumbuhan tahunan YoY `%` pada mode multi-tahun, atau porsi *Makanan & Minuman Jadi* (`%`) lintas golongan pengeluaran pada mode 1 tahun.
+- **Ringkasan KPI & Tabel Verifikasi** — 3 kartu statistik utama (*Rata-rata Total Pangan*, *Komoditas Pengeluaran Tertinggi*, *Perbandingan Wilayah*) serta tabel verifikasi 14 komoditas dengan fitur pengurutan kolom.
+- **Fitur interaktif:**
+  - Tooltip kustom berformat Rupiah & persentase di seluruh grafik.
+  - 3 Dropdown Filter (**Filter Wilayah**, **Golongan Pengeluaran**, dan **Filter Tahun** dengan peralihan otomatis mode multi-tahun ↔ profil golongan 1 tahun) + tombol **Reset Filter**.
+  - Toggle visibilitas dataset melalui legend Chart.js maupun daftar legenda interaktif pada Doughnut Chart.
+  - Pengurutan (*sorting*) naik/turun pada seluruh kolom Tabel Verifikasi 14 Komoditas.
+  - Pengalih **Mode Gelap / Mode Terang** (*Dark/Light Mode*), sidebar *collapsible* / *mobile drawer*, dan tombol **Unduh CSV** (`data-konsumsi-pangan-jateng.csv`).
+- **Animasi:**
+  - Animasi *entrance* dan transisi update bawaan Chart.js (`easeOutQuart`).
+  - Animasi *count-up* nilai Rupiah pada kartu KPI menggunakan `requestAnimationFrame` (mendukung preferensi `prefers-reduced-motion`).
 
 ## Sumber Data
 - **Nama dataset:** Rata-rata Konsumsi dan Pengeluaran Per Kapita Seminggu Menurut Komoditi Makanan dan Golongan Pengeluaran per Kapita Seminggu di Provinsi Jawa Tengah (2018–2026)
-- **URL sumber resmi (BPS Jawa Tengah):** https://www.bps.go.id/id/statistics-table/1/MjE2NyMx/rata-rata-konsumsi-dan-pengeluaran-perkapita-seminggu-menurut-komoditi-makanan-dan-golongan-pengeluaran-per-kapita-seminggu-di-provinsi-jawa-tengah--2018-2026.html
-- **Repositori dataset hasil *preprocessing*:** https://github.com/slmfeli/tubes-visdat
-  - `pengeluaran_14_kategori_tidy.csv` — 1.910 baris data rincian komoditas
-  - `total_makanan_tidy.csv` — 140 baris data agregat `TOTAL MAKANAN` (mencegah *double counting*)
-- **Notebook *cleaning & export* (Google Colab):** https://colab.research.google.com/drive/1odjN5J2dAsrKaKmOKl80YJpUMDQJyE8U?usp=sharing
+- **URL sumber:** https://www.bps.go.id/id/statistics-table/1/MjE2NyMx/rata-rata-konsumsi-dan-pengeluaran-perkapita-seminggu-menurut-komoditi-makanan-dan-golongan-pengeluaran-per-kapita-seminggu-di-provinsi-jawa-tengah--2018-2026.html
+- **Detail pra-pemrosesan:**
+  - Dataset bersih dipisahkan menjadi `pengeluaran_14_kategori_tidy.csv` (**1.910 baris** rincian komoditas) dan `total_makanan_tidy.csv` (**140 baris** nilai agregat `TOTAL MAKANAN`) untuk mencegah *double counting*, lalu dikemas ke `data/konsumsi_pangan_data.js`.
 
 ## Cara Jalankan di Lokal
+
 ```bash
-# Jalur A (static):
-Buka file dashboard-konsumsi-pangan/index.html langsung di browser
-(atau klik kanan -> Open with Live Server di VS Code)
+# Jalur A (static — tanpa instalasi / tanpa build step):
+# 1. Buka file dashboard-konsumsi-pangan/index.html langsung di browser, ATAU
+# 2. Gunakan ekstensi "Live Server" di VS Code
+```
+
+## Teknologi
+- **Chart.js v4** via CDN (visualisasi grafik interaktif)
+- **HTML5 + CSS3 + Vanilla JavaScript** (antarmuka web statis responsif tanpa framework)
+- **Python & Pandas (Jupyter Notebook)** (pra-pemrosesan dan pembersihan dataset BPS)
+- **Vercel** (platform deployment publik)
+
+## Anggota
+- Nama Anggota 1 (NIM)
+- Nama Anggota 2 (NIM)
+- Nama Anggota 3 (NIM)
+- Nama Anggota 4 (NIM)
+- Nama Anggota 5 (NIM) *(sesuaikan dengan jumlah anggota kelompok)*
