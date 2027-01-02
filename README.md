@@ -2,7 +2,7 @@
 
 > Visualisasi interaktif rata-rata pengeluaran pangan per kapita seminggu menurut 14 komoditas makanan, wilayah tempat tinggal (Perkotaan vs Perdesaan), dan golongan pengeluaran di Provinsi Jawa Tengah periode 2018–2026 berdasarkan data resmi BPS Jawa Tengah.
 
-Demo: https://nama-kelompok.vercel.app *(ganti dengan URL Vercel publik setelah deploy)*
+Demo: https://tubes-visdat-phi.vercel.app/
 
 ## Isi Dashboard
 - **Chart 1: Tren Pengeluaran Pangan Perkotaan vs Perdesaan (Line Chart)** — Perbandingan rata-rata total pengeluaran makanan (`Rp/kapita/minggu`) antara wilayah Perkotaan dan Perdesaan (tampil **per tahun 2018–2026** untuk rentang multi-tahun, dan otomatis beralih ke **profil lintas kelas golongan pengeluaran** saat dipilih 1 tahun spesifik).
@@ -43,8 +43,8 @@ Demo: https://nama-kelompok.vercel.app *(ganti dengan URL Vercel publik setelah 
 - **Vercel** (platform deployment publik)
 
 ## Anggota
-- Nama Anggota 1 (NIM)
-- Nama Anggota 2 (NIM)
-- Nama Anggota 3 (NIM)
-- Nama Anggota 4 (NIM)
-- Nama Anggota 5 (NIM) *(sesuaikan dengan jumlah anggota kelompok)*
+- Adithana Dharma Putra (2311102207)
+- Ervan Hapiz           (2311102206)
+- Tri Panji Utomo       (2311102213)
+- Felita Salma Desmonda (2311102216)
+- Hendwi Saputra        (2311102218)
