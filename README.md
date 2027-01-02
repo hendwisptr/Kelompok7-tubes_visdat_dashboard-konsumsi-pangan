@@ -2,16 +2,16 @@
 
 > Visualisasi interaktif rata-rata pengeluaran pangan per kapita seminggu menurut 14 komoditas makanan, wilayah tempat tinggal (Perkotaan vs Perdesaan), dan golongan pengeluaran di Provinsi Jawa Tengah periode 2018–2026 berdasarkan data resmi BPS Jawa Tengah.
 
-Demo: https://tubes-visdat-phi.vercel.app/
+Demo: https://konsumsi-pangan.vercel.app/
 
 ## Isi Dashboard
-- **Chart 1: Tren Pengeluaran Pangan Perkotaan vs Perdesaan (Line Chart)** — Perbandingan rata-rata total pengeluaran makanan (`Rp/kapita/minggu`) antara wilayah Perkotaan dan Perdesaan (tampil **per tahun 2018–2026** untuk rentang multi-tahun, dan otomatis beralih ke **profil lintas kelas golongan pengeluaran** saat dipilih 1 tahun spesifik).
-- **Chart 2: Ranking Pengeluaran 14 Komoditas Pangan (Horizontal Bar Chart)** — Urutan rata-rata pengeluaran per kapita seminggu seluruh 14 kategori komoditas dari tertinggi hingga terendah.
-- **Chart 3: Proporsi Pengeluaran Komoditas Utama (Doughnut Chart)** — Maksimal 5 irisan (4 komoditas terbesar + gabungan `Lainnya (10 komoditas)`), dilengkapi ringkasan total Rupiah di tengah lubang cincin dan daftar legenda persentase interaktif di sisi kanan.
-- **Chart 4: Hubungan Pengeluaran Perdesaan vs Perkotaan (Scatter Plot)** — Sebaran pengeluaran tiap komoditas di Perdesaan (sumbu X) terhadap Perkotaan (sumbu Y) yang dikelompokkan dalam 4 rumpun pangan.
-- **Chart 5: Komposisi Pengeluaran Komoditas (Stacked Bar Chart)** — Susunan kontribusi 4 komoditas terbesar dan gabungan komoditas lainnya per tahun (otomatis beralih ke komposisi per **golongan pengeluaran** saat dipilih 1 tahun spesifik).
-- **Chart 6: Total Pengeluaran dan Laju Pertumbuhan / Porsi Makanan Jadi (Mixed Bar & Line Chart)** — Perbandingan total pengeluaran pangan (batang, sumbu kiri) dengan laju pertumbuhan tahunan YoY `%` pada mode multi-tahun, atau porsi *Makanan & Minuman Jadi* (`%`) lintas golongan pengeluaran pada mode 1 tahun.
-- **Ringkasan KPI & Tabel Verifikasi** — 3 kartu statistik utama (*Rata-rata Total Pangan*, *Komoditas Pengeluaran Tertinggi*, *Perbandingan Wilayah*) serta tabel verifikasi 14 komoditas dengan fitur pengurutan kolom.
+- **Chart 1: Tren Pengeluaran Pangan Perkotaan vs Perdesaan (Line Chart)** - Perbandingan rata-rata total pengeluaran makanan (`Rp/kapita/minggu`) antara wilayah Perkotaan dan Perdesaan (tampil **per tahun 2018-2026** untuk rentang multi-tahun, dan otomatis beralih ke **profil lintas kelas golongan pengeluaran** saat dipilih 1 tahun spesifik).
+- **Chart 2: Ranking Pengeluaran 14 Komoditas Pangan (Horizontal Bar Chart)** - Urutan rata-rata pengeluaran per kapita seminggu seluruh 14 kategori komoditas dari tertinggi hingga terendah.
+- **Chart 3: Proporsi Pengeluaran Komoditas Utama (Doughnut Chart)** - Maksimal 5 irisan (4 komoditas terbesar + gabungan `Lainnya (10 komoditas)`), dilengkapi ringkasan total Rupiah di tengah lubang cincin dan daftar legenda persentase interaktif di sisi kanan.
+- **Chart 4: Hubungan Pengeluaran Perdesaan vs Perkotaan (Scatter Plot)** - Sebaran pengeluaran tiap komoditas di Perdesaan (sumbu X) terhadap Perkotaan (sumbu Y) yang dikelompokkan dalam 4 rumpun pangan.
+- **Chart 5: Komposisi Pengeluaran Komoditas (Stacked Bar Chart)** - Susunan kontribusi 4 komoditas terbesar dan gabungan komoditas lainnya per tahun (otomatis beralih ke komposisi per **golongan pengeluaran** saat dipilih 1 tahun spesifik).
+- **Chart 6: Total Pengeluaran dan Laju Pertumbuhan / Porsi Makanan Jadi (Mixed Bar & Line Chart)** - Perbandingan total pengeluaran pangan (batang, sumbu kiri) dengan laju pertumbuhan tahunan YoY `%` pada mode multi-tahun, atau porsi *Makanan & Minuman Jadi* (`%`) lintas golongan pengeluaran pada mode 1 tahun.
+- **Ringkasan KPI & Tabel Verifikasi** - 3 kartu statistik utama (*Rata-rata Total Pangan*, *Komoditas Pengeluaran Tertinggi*, *Perbandingan Wilayah*) serta tabel verifikasi 14 komoditas dengan fitur pengurutan kolom.
 - **Fitur interaktif:**
   - Tooltip kustom berformat Rupiah & persentase di seluruh grafik.
   - 3 Dropdown Filter (**Filter Wilayah**, **Golongan Pengeluaran**, dan **Filter Tahun** dengan peralihan otomatis mode multi-tahun ↔ profil golongan 1 tahun) + tombol **Reset Filter**.
