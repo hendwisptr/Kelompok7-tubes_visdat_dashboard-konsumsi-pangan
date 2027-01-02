@@ -4,6 +4,10 @@
 
 Demo: https://konsumsi-pangan.vercel.app/
 
+link github : https://github.com/hendwisptr/Kelompok7-tubes_visdat_dashboard-konsumsi-pangan.git
+
+link PPT : https://www.canva.com/design/DAHfd8_9GvI/HU-HR4lEYIIuuuzTQFP3bQ/edit
+
 ## Isi Dashboard
 - **Chart 1: Tren Pengeluaran Pangan Perkotaan vs Perdesaan (Line Chart)** - Perbandingan rata-rata total pengeluaran makanan (`Rp/kapita/minggu`) antara wilayah Perkotaan dan Perdesaan (tampil **per tahun 2018-2026** untuk rentang multi-tahun, dan otomatis beralih ke **profil lintas kelas golongan pengeluaran** saat dipilih 1 tahun spesifik).
 - **Chart 2: Ranking Pengeluaran 14 Komoditas Pangan (Horizontal Bar Chart)** - Urutan rata-rata pengeluaran per kapita seminggu seluruh 14 kategori komoditas dari tertinggi hingga terendah.
