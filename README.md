@@ -32,8 +32,21 @@ Demo: https://konsumsi-pangan.vercel.app/
 
 ```bash
 # Jalur A (static — tanpa instalasi / tanpa build step):
-# 1. Buka file dashboard-konsumsi-pangan/index.html langsung di browser, ATAU
-# 2. Gunakan ekstensi "Live Server" di VS Code
+# 1. Buka file index.html langsung di browser (Chrome / Edge / Firefox), ATAU
+# 2. Gunakan ekstensi "Live Server" di VS Code -> klik kanan index.html -> "Open with Live Server"
+```
+
+### Struktur Folder Proyek
+```text
+dashboard-konsumsi-pangan/
+├── index.html                           # Halaman utama dashboard
+├── style.css                            # Styling, layout grid responsif, & tema terang/gelap
+├── app.js                               # Logika 6 Chart.js, filter dinamis, & count-up KPI
+├── README.md                            # Dokumentasi proyek
+└── data/                                # Dataset bersih hasil pra-pemrosesan
+    ├── konsumsi_pangan_data.js          # Variabel JS untuk dimuat langsung oleh index.html
+    ├── pengeluaran_14_kategori_tidy.csv # 1.910 baris rincian 14 komoditas
+    └── total_makanan_tidy.csv           # 140 baris total pengeluaran makanan
 ```
 
 ## Teknologi
